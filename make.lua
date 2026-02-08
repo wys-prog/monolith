@@ -63,12 +63,15 @@ local function rm_rf(path)
     local ok, err = lfs.rmdir(path)
     if not ok then
       error("rmdir failed: " .. path .. " (" .. tostring(err) .. ")")
+    else
+      print('removed ', path)
     end
   else
     local ok, err = os.remove(path)
     if not ok then
       error("remove failed: " .. path .. " (" .. tostring(err) .. ")")
     end
+    print('removed ', path)
   end
 end
 
@@ -112,7 +115,8 @@ local config = {
 
   includes = {
     '-I/opt/homebrew/include/',
-    '-I./src/',
+    '-I./inc/lua/',
+    '-I./inc/',
     '-I./'
   },
 
