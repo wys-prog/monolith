@@ -6,7 +6,6 @@
 #include <iomanip>
 
 namespace monolith::io {
-
   extern std::ostream& monolith_stderr;
   extern std::ostream& monolith_stdout;
 

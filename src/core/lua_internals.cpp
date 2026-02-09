@@ -1,5 +1,3 @@
-#pragma once
-
 #include <string>
 #include <inc/lua/lua.hpp>
 #include <inc/io/console.hpp>
@@ -27,7 +25,7 @@ namespace monolith::core::internals {
     const std::string& namesp, 
     const std::string& name, 
     lua_CFunction func) {
-    lua_stack_guard(L) {0};
+    lua_stack_guard {L};
 
     lua_getglobal(L, namesp.c_str());
 
