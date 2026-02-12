@@ -5,8 +5,6 @@
 #include <cstddef>
 
 namespace monolith::core::types {
-
-
   template <auto F>
   struct typeless_function;
 
@@ -41,7 +39,7 @@ namespace monolith::core::types {
     using return_type = R;
 
     static constexpr std::size_t arity = sizeof...(Args);
-    static constexpr std::size_t total_args = arity + 1; // + this
+    static constexpr std::size_t total_args = arity + 1;
 
     static R call(void** args) {
       return call_impl(args, std::index_sequence_for<Args...>{});
@@ -70,7 +68,7 @@ namespace monolith::core::types {
     using return_type = R;
 
     static constexpr std::size_t arity = sizeof...(Args);
-    static constexpr std::size_t total_args = arity + 1; // + this
+    static constexpr std::size_t total_args = arity + 1;
 
     static R call(void** args) {
       const C* self = static_cast<const C*>(args[0]);
