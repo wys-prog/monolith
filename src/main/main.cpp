@@ -6,6 +6,7 @@
 #include <inc/lua/lua.hpp>
 #include <inc/io/console.hpp>
 #include <inc/core/singleton.hpp>
+#include <inc/core/error/error.hpp>
 #include <inc/core/types/window.hpp>
 #include <inc/core/types/templates/typed_function.hpp>
 #include <inc/core/types/templates/typeless_function.hpp>
@@ -17,6 +18,10 @@ namespace monolith::main {
     if (!L) {
       io::error("cannot init Lua !");
       return false;
+    } else {
+      [](int) -> void {
+        m_throw(std::runtime_error("Hello, nega"));
+      }(90);
     }
 
     luaL_openlibs(L);

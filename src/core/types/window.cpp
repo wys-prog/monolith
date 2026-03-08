@@ -1,5 +1,3 @@
-#pragma once
-
 #include <string>
 #include <SDL3/SDL.h>
 #include <inc/core/types/window.hpp>

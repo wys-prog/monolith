@@ -88,4 +88,10 @@ namespace monolith::core::lua {
     }
   };
 
+  /**
+   * @todo /!\ Note for the future me (I hope you'll see this...)
+   * 
+   * As for return_value<T>, you may implement a version for arrays with something like std::is_array_v
+   * or I don't know what.
+   */
 }
